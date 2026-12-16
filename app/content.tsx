@@ -22,6 +22,7 @@ import IconCalloutSection, {
 } from "@/components/icon-callout-section";
 import DonationTiers, { Tier } from "@/components/donation-tiers";
 import ImageSlides, { SlideFields } from "@/components/image-slides";
+import ImageCarousel from "@/components/image-carousel";
 import CallToAction from "@/components/call-to-action";
 import HotlineBlock from "@/components/hotline-block";
 import Heading from "@/components/heading";
@@ -186,7 +187,17 @@ const BlockByType = ({
       return null;
 
     case "imageSlidesBlock":
-      if (block.fields) {
+      // Blocks with per-language `slides` assets render as a swipeable carousel
+      if (block.fields?.slides?.length) {
+        return (
+          <ImageCarousel
+            heading={block.fields.heading}
+            slides={block.fields.slides}
+          />
+        );
+      }
+
+      if (block.fields?.imageSlide) {
         let imageSlides = block.fields.imageSlide; // Create an easy-to-read variable for the imageSlide field
         let slideFields: SlideFields[] = []; // Initialize an empty array to store the slides and their fields
 
